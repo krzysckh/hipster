@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8x]{inputenc}
+\usepackage[T1]{fontenc}
+%\usepackage{gentium}
+\usepackage{relsize}
+\usepackage[margin=0.5cm]{geometry}
+
+\usepackage[dvipsnames]{xcolor}
+\usepackage[pdftex]{graphicx}
+\usepackage[polish]{babel}
+\usepackage[pdftex,linkcolor=black,pdfborder={0 0 0}]{hyperref}
+\usepackage{calc}
+\usepackage{enumitem}
+\usepackage{adjustbox}
+
+\usepackage{cardgame}
+\usepackage{qrcode}
+
+\newcommand{\Unfuck}[1]{%
+  \makebox[0pt][l]{\hspace*{-2mm}%
+    \raisebox{\dimexpr\depth-16mm\relax}[0pt][0pt]{%
+      \begin{minipage}[b][65mm][c]{58mm}\centering #1\end{minipage}}}}
+
+%%HERE1%%
+
+%% \Card[
+%%   uid=0,
+%%   south east content=1,
+%%   tags=pisu,
+%% ]{??}{
+%%   \qrcode{gowno}
+%% }
+
+%% \Card[
+%%   uid=1,
+%%   south east content=2,
+%%   tags=pisu,
+%% ]{??}{
+%%   \qrcode{sraka}
+%% }
+
+%% \Card[
+%%   uid=2,
+%%   south east content=3,
+%%   tags=pisu,
+%% ]{??}{
+%%   \qrcode{hehe}
+%% }
+
+\begin{document}
+%% \begin{center}
+%%   \adjustbox{width=6cm}{\ShowCard[0]} \hspace{0.75cm}
+%%   \adjustbox{width=6cm}{\ShowCard[0]} \hspace{0.75cm}
+%%   \adjustbox{width=6cm}{\ShowCard[0]}
+%% \end{center}
+%%   \newpage
+
+%%HERE2%%
+
+\end{document}

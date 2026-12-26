@@ -1,0 +1,13 @@
+cfg.json
+*cache*
+venv
+*.out
+*.log
+*.aux
+hipster.tex
+data/*
+*.~undo-tree~
+*.html
+*.pdf
+ltximg*
+README.tex
