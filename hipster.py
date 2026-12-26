@@ -34,6 +34,8 @@ def download():
         client_secret=cfg['spotify']['client_secret']))
     for url in lst:
       ident = get_id(url)
+      if not Path('data').is_dir():
+        Path('data').mkdir()
       if Path(f'data/{ident}.json').exists():
         print(f'skipping {ident} because it (data/{ident}.json) already exists')
         continue
