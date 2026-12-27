@@ -36,6 +36,7 @@ Stored in =cfg.json=.  This is an example configuration.  Note that *all* option
 #+BEGIN_SRC json
 {
   "per_playlist": 6,
+  "uid_start": 0,
   "spotify": {
     "client_id": "...",
     "client_secret": "..."
@@ -70,22 +71,23 @@ Stored in =cfg.json=.  This is an example configuration.  Note that *all* option
 :PROPERTIES:
 :DIR:      ./res/
 :END:
-- =per_playlist= :: specifies how many songs should be used per playlist,
-- =spotify.{client_id,client_secret}= :: sets spotify Web API client information
-- =libre.fm.{api_key,secret}= :: sets libre.fm API client information
-- =playlists= :: specifies which person chose which playlist
+- =per_playlist= :: specifies how many songs should be used per playlist;
+- =uid_start= :: what UID should cards start at? -- probably 0 unless you're adding more to your printed collection, and want have them in order;
+- =spotify.{client_id,client_secret}= :: sets spotify Web API client information;
+- =libre.fm.{api_key,secret}= :: sets libre.fm API client information;
+- =playlists= :: specifies which person chose which playlist;
 - =colors= :: specifies which person should be associated with which color
   + colors can be chosen from this list:
     #+ATTR_HTML: :style width:60%
     [[attachment:color-list.png]]
 ** Usage
-- =git clone https://github.com/krzysckh/hipster && cd hipster=  :: clone the repo,
-- =python3 -m venv venv= :: create a venv,
-- /(enter the venv in whichever way you please)/,
-- =python3 -m pip install -r requirements.txt= :: install required modules,
-- =python3 hipster.py download= :: run the /Download/ stage,
-  + This might die a few times, with connection dropped errors.  This is fine.  Request data gets cached, so just run it untill you get \( \$? = 0 \)
-- =python3 hipster.py generate= :: run the /Generate/ stage,
+- =git clone https://github.com/krzysckh/hipster && cd hipster=  :: clone the repo;
+- =python3 -m venv venv= :: create a venv;
+- /(enter the venv in whichever way you please)/;
+- =python3 -m pip install -r requirements.txt= :: install required modules;
+- =python3 hipster.py download= :: run the /Download/ stage:
+  + This might die a few times, with connection dropped errors.  This is fine.  Request data gets cached, so just run it untill you get \( \$? = 0 \) ;
+- =python3 hipster.py generate= :: run the /Generate/ stage
 
 # Local Variables:
 # org-html-head: ""

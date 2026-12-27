@@ -20,6 +20,21 @@ with open("cfg.json") as f:
 def get_id(s: str) -> str:
   return s.split('/')[-1]
 
+def get_playlist_items(sp, ident):
+  A = []
+  offset = 0
+  while True:
+    r = sp.playlist_items(ident, offset=offset)
+
+    if len(r['items']) == 0:
+      break
+
+    # pp(r['items'])
+
+    A += r['items']
+    offset += len(r['items'])
+  return A
+
 def download():
   net = pylast.LibreFMNetwork(
       api_key=cfg['libre.fm']['api_key'],
@@ -40,15 +55,21 @@ def download():
         print(f'skipping {ident} because it (data/{ident}.json) already exists')
         continue
 
-      pl = sp.playlist(ident)
+      pl = get_playlist_items(sp, ident)
 
       A = []
 
-      for it in pl['items']['items']:
+      for it in pl:
         if it['item'] is None:
           continue
         yr = it['item']['album']['release_date']
-        href = it['item']['external_urls']['spotify']
+        href = ""
+        if 'spotify' not in it['item']['external_urls']:
+          print('lol')
+          pp(it['item']['external_urls'])
+          continue
+        else:
+          href = it['item']['external_urls']['spotify']
         # pp(href)
         ok = 0
         sleep = 0
@@ -85,7 +106,7 @@ def get_pop(lst):
 # def make_card_front(card) -> str:
 #   return "\\drawcardsrecto[corners=false,trame=false,backgroundColor=" + cfg['colors'][card['author']] + "]{\\qrcode{" + get_id(card['ob']['url']) + "}}"
 
-CARD_UID = 0
+CARD_UID = cfg['uid_start']
 def make_card_front(card) -> str:
   global CARD_UID
   url = card['ob']['url']
@@ -140,9 +161,11 @@ def gen():
       for it in lst:
         f.write(f'{it["author"]}\t{it["title"]}\t{it["popularity"]}\n')
 
+    rep = ['&', '_']
     for it in lst[0:cfg['per_playlist']]:
-      it['author'] = it['author'].replace('&', '\\&')
-      it['title'] = it['title'].replace('&', '\\&')
+      for c in rep:
+        it['author'] = it['author'].replace(c, f'\\{c}')
+        it['title'] = it['title'].replace(c, f'\\{c}')
       # pp(it)
       C.append({'author': data['author'], 'ob': it})
 
@@ -162,7 +185,7 @@ def gen():
   # print every card in document (HERE2)
 
   S = ""
-  i = 0
+  i = cfg['uid_start']
   while i < CARD_UID:
     S += f"""\\begin{{center}}
       \\adjustbox{{width=6cm}}{{\\ShowCard[f{i+0}]}} \\hspace{{0.75cm}}
@@ -173,7 +196,7 @@ def gen():
     i += 3
 
   S += "\\newpage"
-  i = 0
+  i = cfg['uid_start']
   while i < CARD_UID:
     S += f"""\\begin{{center}}
       \\adjustbox{{width=6cm}}{{\\ShowCard[b{i+2}]}} \\hspace{{0.75cm}}
