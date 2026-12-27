@@ -9,6 +9,7 @@
 #+author: kpm
 #+email: kpm@lp0.pl
 #+language: pl
+#+EXPORT_FILE_NAME: /scpx:fuji:/var/www/pub/hipster.html
 
 * Hi^{p}ster
 ** Obligatory screenshots
@@ -21,7 +22,7 @@
 This is a generator for pdfs based on the card game /Hitster/.  I made this to play /Hitster/ with my friends because the base game got boring after playing it over and over again.
 This tool generates pdf with game cards.  I don't own a duplex printer, so there's no option for the pages to be sorted in a =front back front back ...= order. This is a TODO.
 The QR codes point to spotify tracks.  There are multiple hitster-alike mobile apps that can open and play part of a song by spotify url.
-I've found [[https://apps.apple.com/us/app/qrsong/id6727011939][QRSong!]] to work fine.
+I've found [[https://apps.apple.com/us/app/qrsong/id6727011939][QRSong!]] to work fine.  The source code is hosted on [[https://github.com/krzysckh/hipster][github]].
 ** How
 *** /Download/ stage
 It uses spotify Web API to download song information from given playlists.  It then asks =libre.fm= for the amount of scrobbles each song has, so it's later possible to rank them.
@@ -78,9 +79,20 @@ Stored in =cfg.json=.  This is an example configuration.  Note that *all* option
     #+ATTR_HTML: :style width:60%
     [[attachment:color-list.png]]
 ** Usage
-- =python3 -m venv venv= :: create a venv
-- /(enter the venv in whichever way you please)/
-- =python3 -m pip install -r requirements.txt= :: install required modules
-- =python3 hipster.py download= :: run the /Download/ stage
+- =git clone https://github.com/krzysckh/hipster && cd hipster=  :: clone the repo,
+- =python3 -m venv venv= :: create a venv,
+- /(enter the venv in whichever way you please)/,
+- =python3 -m pip install -r requirements.txt= :: install required modules,
+- =python3 hipster.py download= :: run the /Download/ stage,
   + This might die a few times, with connection dropped errors.  This is fine.  Request data gets cached, so just run it untill you get \( \$? = 0 \)
-- =python3 hipster.py generate= :: run the /Generate/ stage
+- =python3 hipster.py generate= :: run the /Generate/ stage,
+
+# Local Variables:
+# org-html-head: ""
+# org-html-head-extra: ""
+# org-html-head-include-default-style: t
+# org-html-head-include-scripts: t
+# org-html-preamble: t
+# org-html-postamble: t
+# org-html-use-infojs: t
+# End:
